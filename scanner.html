@@ -1,67 +1,33 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#07572f">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Épreuves">
-  <meta name="description" content="ÉpreuveScan assemble les photos de feuilles en PDF en conservant leur mise en page originale.">
-  <title>ÉpreuveScan — Numérisation intelligente</title>
-  <link rel="icon" href="/assets/logo-epreuves-final.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/scanner.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
-  <script defer src="/scanner.js?v=20261117-3"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A1931"><meta name="description" content="ÉpreuveScan transforme les photos d'épreuves en documents A4 modifiables avec tableaux et schémas redessinés.">
+<title>ÉpreuveScan — Document A4 modifiable</title>
+<link rel="icon" href="/assets/logo-epreuves-final.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scanner.css?v=20261211-pro-2">
+<script defer src="https://js.puter.com/v2/"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script defer src="/scanner.js?v=20261211-pro-2"></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/" aria-label="Retour à Épreuves"><span class="brand-logo"><img src="/assets/logo-epreuves-final.png" alt=""></span><span><b>ÉPREUVES</b><small>LYCÉES SCIENTIFIQUES DU TOGO</small></span></a>
-    <a class="back-link" href="/">← Bibliothèque</a>
-  </header>
-  <main class="shell">
-    <section class="intro">
-      <div class="eyebrow"><span></span> OUTIL DE NUMÉRISATION INTELLIGENTE</div>
-      <h1>La feuille devient<br><em>un vrai document.</em></h1>
-      <p>Photographie une épreuve ou importe tes images. ÉpreuveScan conserve chaque page telle qu’elle apparaît sur la photo, sans déplacer les mots ni déformer les schémas.</p>
-      <div class="privacy"><span>⌑</span> Traitement directement dans ton navigateur · Tes photos ne sont pas envoyées sur un serveur</div>
-    </section>
-
-    <section class="workspace">
-      <div class="step-head"><div><span class="step-number">01</span><div><h2>Ajouter les feuilles</h2><p>Prends une photo ou importe une ou plusieurs images.</p></div></div><span class="format-pill">JPG · PNG · WEBP</span></div>
-      <div class="dropzone" id="dropzone">
-        <div class="drop-icon">＋</div>
-        <strong>Ajoute les photos de tes feuilles</strong>
-        <span>Tu peux sélectionner plusieurs pages à la fois</span>
-        <div class="upload-actions">
-          <label class="action primary">📷 Photographier<input id="camera-input" type="file" accept="image/*" capture="environment"></label>
-          <label class="action secondary">↑ Importer des images<input id="file-input" type="file" accept="image/*" multiple></label>
-        </div>
-        <small>Pour un meilleur résultat : feuille à plat, bonne lumière, photo nette et prise de face.</small>
-      </div>
-      <div id="pages" class="pages" aria-live="polite"></div>
-
-      <div class="process-row">
-        <div class="process-copy"><b>Lecture du texte (facultative)</b><span id="status">En attente de photos</span></div>
-        <button class="action primary process-btn" id="process-btn" disabled>Reconnaître le texte (facultatif) <span>→</span></button>
-      </div>
-      <div class="progress-wrap" id="progress-wrap" hidden><div class="progress-track"><div id="progress-bar"></div></div><span id="progress-label">Préparation…</span></div>
-    </section>
-
-    <section class="workspace results" id="results" hidden>
-      <div class="step-head"><div><span class="step-number">02</span><div><h2>Transcription automatique</h2><p>Tu peux créer le PDF directement. La reconnaissance du texte est facultative.</p></div></div><span class="format-pill">TRANSCRIPTION</span></div>
-      <div class="notice">La reconnaissance automatique peut contenir des erreurs. Elle ne modifie jamais le PDF : les formules, tableaux, dessins et schémas restent ceux de la photo originale.</div>
-      <div id="editors" class="editors"></div>
-      <div class="export-row"><div><b>Prêt à créer ton document ?</b><span>Le PDF conserve exactement l’apparence des pages photographiées.</span></div><button class="action primary" id="export-btn">Créer le PDF <span>↓</span></button></div>
-      <p class="footnote">La reconnaissance dépend de la qualité de la photo. Les textes imprimés sont mieux reconnus que les écritures manuscrites. Le texte reconnu peut être imparfait. Le PDF, lui, conserve les pages originales comme images pour éviter les déformations.</p>
-    </section>
-  </main>
-  <footer><span>ÉpreuveScan</span><span>Un outil de la bibliothèque Épreuves</span></footer>
-  <div class="toast" id="toast" role="status"></div>
-  <script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {})); }</script>
-</body>
-</html>
+<header class="app-header"><a class="brand" href="/" aria-label="Retour à Épreuves"><span class="brand-mark">E</span><span><b>ÉPREUVES</b><small>LYCÉES SCIENTIFIQUES DU TOGO</small></span></a><div class="header-actions"><a href="/" class="back-link">← Bibliothèque</a><button id="theme-toggle" class="theme-toggle" aria-label="Changer le thème" title="Mode clair / sombre">☾</button></div></header>
+<main>
+<section id="home-screen" class="home-main"><div class="home-hero"><div class="hero-symbol">▤</div><p class="eyebrow">VOTRE DOCUMENT, FIDÈLEMENT RESSAISI</p><h1>Transformez une photo en document modifiable.</h1><p class="hero-description">Texte, réponses, corrections, tableaux et schémas sont reconstitués proprement dans un document A4.</p>
+<div class="capture-actions"><label class="capture-button"><span class="capture-icon">▣</span><span><strong>Prendre une photo</strong><small>Ouvrir l’appareil photo</small></span><input id="camera-input" type="file" accept="image/*" capture="environment"></label><label class="capture-button"><span class="capture-icon">▧</span><span><strong>Choisir dans la galerie</strong><small>Sélectionner une image</small></span><input id="file-input" type="file" accept="image/*" multiple></label></div>
+<div class="feature-row"><span>▤ Texte modifiable</span><span>◇ Figures redessinées</span><span>⇩ Export PDF A4</span></div><p class="privacy-note">Les photos sont transmises à Puter pour analyse. Elles ne sont pas enregistrées par ÉpreuveScan.</p></div></section>
+<section id="processing-screen" class="processing-main" hidden><div class="processing-card"><div class="scan-preview"><img id="processing-preview" alt="Document en cours d’analyse"><div class="scan-line"></div></div><div class="processing-copy"><div class="spinner"></div><h1>Lecture de votre document…</h1><p id="processing-status">Le texte, les corrections et la mise en page sont en cours de retranscription.</p><div class="progress-track"><span id="progress-bar"></span></div></div></div></section>
+<section id="error-screen" class="processing-main" hidden><div class="error-card"><div class="error-icon">!</div><h1>La retranscription a échoué</h1><p id="error-message"></p><button class="primary-button" id="retry-button">Réessayer</button><button class="text-button" id="back-button">Choisir une autre photo</button></div></section>
+<section id="editor-screen" class="editor-main" hidden>
+<div class="editor-toolbar"><div><div class="toolbar-title">▣ <h1>Document retranscrit</h1></div><p>✎ Touchez un texte pour le modifier directement</p></div><button class="secondary-button" id="new-scan">＋ Nouveau scan</button></div>
+<details class="source-details"><summary>▧ Comparer avec les photos d’origine</summary><div id="source-gallery"></div></details>
+<div id="document-pages"></div>
+<div id="export-error" class="export-error" hidden></div>
+<div class="download-dock"><div class="document-actions"><button class="print-button" id="print-button">Imprimer</button><button class="download-button" id="download-button">⇩ Télécharger en PDF</button></div><span>Format A4 · texte, tableaux et schémas redessinés</span></div>
+</section>
+</main>
+<footer><span>ÉpreuveScan</span><span>Un outil de la bibliothèque Épreuves</span></footer>
+<div id="toast" class="toast" role="status"></div>
+<script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
+</body></html>
