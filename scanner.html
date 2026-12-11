@@ -8,15 +8,15 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Épreuves">
-  <meta name="description" content="ÉpreuveScan assemble les photos de feuilles en PDF en conservant leur mise en page originale.">
+  <meta name="description" content="ÉpreuveScan analyse les feuilles avec l’IA et crée des PDF fidèles aux documents originaux.">
   <title>ÉpreuveScan — Numérisation intelligente</title>
   <link rel="icon" href="/assets/logo-epreuves-final.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/scanner.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script defer src="https://js.puter.com/v2/"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
-  <script defer src="/scanner.js?v=20261117-3"></script>
+  <script defer src="/scanner.js?v=20261211-puter-1"></script>
 </head>
 <body>
   <header class="topbar">
@@ -25,10 +25,10 @@
   </header>
   <main class="shell">
     <section class="intro">
-      <div class="eyebrow"><span></span> OUTIL DE NUMÉRISATION INTELLIGENTE</div>
+      <div class="eyebrow"><span></span> NUMÉRISATION ASSISTÉE PAR L’IA</div>
       <h1>La feuille devient<br><em>un vrai document.</em></h1>
-      <p>Photographie une épreuve ou importe tes images. ÉpreuveScan conserve chaque page telle qu’elle apparaît sur la photo, sans déplacer les mots ni déformer les schémas.</p>
-      <div class="privacy"><span>⌑</span> Traitement directement dans ton navigateur · Tes photos ne sont pas envoyées sur un serveur</div>
+      <p>Photographie une épreuve ou importe tes images. L’IA lit les textes, repère les tableaux et décrit les schémas. Le PDF final conserve les pages originales pour éviter les déformations.</p>
+      <div class="privacy"><span>⌑</span> Analyse par Puter · Les photos sont transmises au service IA pour être analysées. Le PDF est assemblé dans ton navigateur.</div>
     </section>
 
     <section class="workspace">
@@ -46,18 +46,18 @@
       <div id="pages" class="pages" aria-live="polite"></div>
 
       <div class="process-row">
-        <div class="process-copy"><b>Lecture du texte (facultative)</b><span id="status">En attente de photos</span></div>
-        <button class="action primary process-btn" id="process-btn" disabled>Reconnaître le texte (facultatif) <span>→</span></button>
+        <div class="process-copy"><b>Reconnaissance intelligente</b><span id="status">En attente de photos</span></div>
+        <button class="action primary process-btn" id="process-btn" disabled>Analyser avec l’IA <span>→</span></button>
       </div>
       <div class="progress-wrap" id="progress-wrap" hidden><div class="progress-track"><div id="progress-bar"></div></div><span id="progress-label">Préparation…</span></div>
     </section>
 
     <section class="workspace results" id="results" hidden>
-      <div class="step-head"><div><span class="step-number">02</span><div><h2>Transcription automatique</h2><p>Tu peux créer le PDF directement. La reconnaissance du texte est facultative.</p></div></div><span class="format-pill">TRANSCRIPTION</span></div>
-      <div class="notice">La reconnaissance automatique peut contenir des erreurs. Elle ne modifie jamais le PDF : les formules, tableaux, dessins et schémas restent ceux de la photo originale.</div>
+      <div class="step-head"><div><span class="step-number">02</span><div><h2>Transcription intelligente</h2><p>Relis et corrige le texte reconnu avant de continuer.</p></div></div><span class="format-pill">ANALYSE IA · PUTER</span></div>
+      <div class="notice">Les textes, tableaux et descriptions de schémas sont transcrits par l’IA. Le PDF téléchargé conserve les photos originales, afin de préserver exactement les formules, dessins et la mise en page.</div>
       <div id="editors" class="editors"></div>
-      <div class="export-row"><div><b>Prêt à créer ton document ?</b><span>Le PDF conserve exactement l’apparence des pages photographiées.</span></div><button class="action primary" id="export-btn">Créer le PDF <span>↓</span></button></div>
-      <p class="footnote">La reconnaissance dépend de la qualité de la photo. Les textes imprimés sont mieux reconnus que les écritures manuscrites. Le texte reconnu peut être imparfait. Le PDF, lui, conserve les pages originales comme images pour éviter les déformations.</p>
+      <div class="export-row"><div><b>Prêt à créer ton document ?</b><span>Le PDF conserve l’apparence des pages photographiées.</span></div><button class="action primary" id="export-btn">Créer le PDF <span>↓</span></button></div>
+      <p class="footnote">Puter peut demander une autorisation ou une connexion. L’utilisation dépend des quotas et conditions du compte Puter de chaque utilisateur. Vérifie les éventuelles limites avant d’envoyer plusieurs pages.</p>
     </section>
   </main>
   <footer><span>ÉpreuveScan</span><span>Un outil de la bibliothèque Épreuves</span></footer>
