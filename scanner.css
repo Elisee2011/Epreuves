@@ -9,3 +9,69 @@
 .export-error{margin:15px auto;padding:11px 14px;background:var(--panel);border:1px solid #dc5555;border-radius:10px;color:#ff9b9b;font-size:12px}.download-dock{position:sticky;bottom:12px;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:22px;pointer-events:none}.document-actions{display:flex;gap:9px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:0 10px 35px #0003;pointer-events:auto}.download-button{min-height:48px;padding:0 20px}.print-button{min-height:48px}.download-dock>span{font-size:10px;color:var(--muted);background:var(--bg);padding:4px 8px;border-radius:6px}footer{display:flex;justify-content:space-between;gap:12px;padding:20px max(20px,calc((100vw - 1080px)/2));border-top:1px solid var(--line);color:var(--muted);font-size:10px}.toast{position:fixed;left:50%;bottom:24px;z-index:50;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#172b49;color:white;padding:12px 16px;border-radius:10px;font-size:12px;max-width:min(90vw,500px);transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:650px){.app-header{height:62px;padding:0 14px}.brand small{font-size:8px}.header-actions{gap:10px}.back-link{font-size:10px}.home-main{padding:28px 17px}.capture-actions{grid-template-columns:1fr}.capture-button{min-height:78px}.processing-card{grid-template-columns:1fr}.scan-preview{min-height:240px;max-height:280px}.processing-copy{padding:24px}.editor-main{width:calc(100% - 18px);padding-top:18px}.editor-toolbar h1{font-size:15px}.secondary-button{font-size:10px;padding:10px}.document-page{width:100%;min-height:calc((100vw - 18px)*1.414);padding:25px 21px;font-size:10.5pt}.document-actions{width:100%}.download-button{flex:1;padding:0 12px;font-size:12px}.print-button{padding:0 12px;font-size:12px}footer{padding:18px 14px}}
 @page{size:A4 portrait;margin:0}@media print{html,body{background:white!important}.app-header,footer,.editor-toolbar,.source-details,.download-dock,.export-error{display:none!important}.editor-main{width:100%;padding:0;margin:0}.document-page{width:210mm;min-height:297mm;margin:0;box-shadow:none;break-after:page;padding:17mm 16mm}.document-page:last-child{break-after:auto}}
+
+/* ÉpreuveScan reprend l'identité visuelle claire et verte du site Épreuves. */
+:root, :root.light {
+  color-scheme: light;
+  --bg: #f4f8f4;
+  --panel: #ffffff;
+  --panel2: #edf4ee;
+  --blue: #07572f;
+  --text: #173b25;
+  --muted: #718075;
+  --line: #dce8de;
+}
+:root.dark {
+  color-scheme: dark;
+  --bg: #0a1931;
+  --panel: #102342;
+  --panel2: #142b4d;
+  --blue: #0b7c3c;
+  --text: #f5f7fb;
+  --muted: #a9b8ce;
+  --line: #29405f;
+}
+.hero-symbol {
+  background: color-mix(in srgb, var(--blue) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--blue) 35%, transparent);
+  color: var(--blue);
+}
+.eyebrow, .toolbar-title { color: var(--blue); }
+.capture-button, .primary-button, .download-button {
+  background: var(--blue);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--blue) 18%, transparent);
+}
+.scan-line { background: var(--blue); box-shadow: 0 0 18px 4px color-mix(in srgb, var(--blue) 65%, transparent); }
+.spinner { border-top-color: var(--blue); }
+.progress-track span { background: var(--blue); }
+.document-page [contenteditable=true]:focus {
+  background: color-mix(in srgb, var(--blue) 7%, white);
+  outline-color: color-mix(in srgb, var(--blue) 65%, transparent);
+}
+/* Une seule flèche au-dessus de l'ensemble du vecteur, comme dans les manuels. */
+.vector-notation {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  margin-top: .12em;
+  padding-inline: .015em;
+}
+.vector-notation::before {
+  content: "";
+  position: absolute;
+  left: .015em;
+  right: .02em;
+  top: -.16em;
+  border-top: 1px solid currentColor;
+}
+.vector-notation::after {
+  content: "";
+  position: absolute;
+  right: -.015em;
+  top: -.31em;
+  width: .28em;
+  height: .28em;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+}
