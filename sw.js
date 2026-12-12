@@ -1,4 +1,4 @@
-const CACHE_NAME = "epreuves-shell-v4";
+const CACHE_NAME = "epreuves-shell-v5";
 const APP_SHELL = [
   "/",
   "/index.html",
