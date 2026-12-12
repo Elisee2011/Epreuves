@@ -28,7 +28,7 @@ async function prepareImage(file){if(!file.type.startsWith("image/"))throw new E
 function safeText(el,text){el.innerHTML=formatMathText(text);return el}
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function formatMathText(value){return escapeHtml(value).replace(/\\overrightarrow\{([^{}]+)\}|\\vec\{([^{}]+)\}/g,(_match,pair,single)=>{const letters=pair??single??"";const latex=pair?"\\overrightarrow{"+pair+"}":"\\vec{"+single+"}";return "<span class=\"vector-notation\" data-vector-latex=\""+escapeHtml(latex)+"\">"+escapeHtml(letters)+"</span>"})}
-function editable(tag,text,className){const el=document.createElement(tag);el.className=className;el.contentEditable="true";el.spellcheck=true;el.textContent=text??"";return el}
+function editable(tag,text,className){const el=document.createElement(tag);el.className=className;el.contentEditable="true";el.spellcheck=true;el.innerHTML=formatMathText(text);return el}
 function drawDiagram(block){const fig=document.createElement("figure");fig.className="doc-diagram";if(block.title)fig.append(editable("div",block.title,"doc-diagram-title"));const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 600 340");svg.setAttribute("role","img");svg.setAttribute("aria-label",block.title||"Schéma redessiné");svg.classList.add("diagram-svg");
 const add=(name,attrs)=>{const n=document.createElementNS("http://www.w3.org/2000/svg",name);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));svg.append(n);return n};
 (block.elements||[]).forEach(e=>{const p=e.points||[],stroke=COLORS[e.color]||COLORS.ink;let n;
