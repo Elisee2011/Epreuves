@@ -48,30 +48,3 @@
   background: color-mix(in srgb, var(--blue) 7%, white);
   outline-color: color-mix(in srgb, var(--blue) 65%, transparent);
 }
-/* Une seule flèche au-dessus de l'ensemble du vecteur, comme dans les manuels. */
-.vector-notation {
-  position: relative;
-  display: inline-block;
-  white-space: nowrap;
-  margin-top: .12em;
-  padding-inline: .015em;
-}
-.vector-notation::before {
-  content: "";
-  position: absolute;
-  left: .015em;
-  right: .02em;
-  top: -.16em;
-  border-top: 1px solid currentColor;
-}
-.vector-notation::after {
-  content: "";
-  position: absolute;
-  right: -.015em;
-  top: -.31em;
-  width: .28em;
-  height: .28em;
-  border-top: 1px solid currentColor;
-  border-right: 1px solid currentColor;
-  transform: rotate(45deg);
-}
