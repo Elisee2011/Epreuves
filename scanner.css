@@ -76,3 +76,11 @@
   border-right: 1px solid currentColor;
   transform: rotate(45deg);
 }
+
+
+/* Autorisation explicite de Puter depuis un clic utilisateur */
+.puter-connect-button{display:block;margin:26px auto 0;min-height:48px;padding:0 22px;border:1px solid var(--blue);border-radius:9px;background:var(--panel);color:var(--text);font-size:14px;font-weight:750;cursor:pointer}
+.puter-connect-button:hover{background:var(--blue);color:#fff}
+.puter-connect-button:disabled{opacity:.65;cursor:wait}
+.puter-connect-button.is-connected{background:#e9f4eb;border-color:#277a45;color:#21643a}
+.puter-connect-status{min-height:20px;margin:8px auto 0;text-align:center;color:var(--muted);font-size:12px;line-height:1.5}
