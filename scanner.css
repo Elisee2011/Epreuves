@@ -10,27 +10,30 @@
 @media(max-width:650px){.app-header{height:62px;padding:0 14px}.brand small{font-size:8px}.header-actions{gap:10px}.back-link{font-size:10px}.home-main{padding:28px 17px}.capture-actions{grid-template-columns:1fr}.capture-button{min-height:78px}.processing-card{grid-template-columns:1fr}.scan-preview{min-height:240px;max-height:280px}.processing-copy{padding:24px}.editor-main{width:calc(100% - 18px);padding-top:18px}.editor-toolbar h1{font-size:15px}.secondary-button{font-size:10px;padding:10px}.document-page{width:100%;min-height:calc((100vw - 18px)*1.414);padding:25px 21px;font-size:10.5pt}.document-actions{width:100%}.download-button{flex:1;padding:0 12px;font-size:12px}.print-button{padding:0 12px;font-size:12px}footer{padding:18px 14px}}
 @page{size:A4 portrait;margin:0}@media print{html,body{background:white!important}.app-header,footer,.editor-toolbar,.source-details,.download-dock,.export-error{display:none!important}.editor-main{width:100%;padding:0;margin:0}.document-page{width:210mm;min-height:297mm;margin:0;box-shadow:none;break-after:page;padding:17mm 16mm}.document-page:last-child{break-after:auto}}
 
-/* ÉpreuveScan reprend l'identité visuelle claire et verte du site Épreuves. */
+/* Identité Épreuves : blanc, vert et noir en mode clair ; noir et vert en mode sombre. */
 :root, :root.light {
   color-scheme: light;
-  --bg: #f4f8f4;
+  --bg: #ffffff;
   --panel: #ffffff;
-  --panel2: #edf4ee;
+  --panel2: #f2f7f3;
   --blue: #07572f;
-  --text: #173b25;
-  --muted: #718075;
-  --line: #dce8de;
+  --text: #17231b;
+  --muted: #59675d;
+  --line: #d9e4db;
 }
 :root.dark {
   color-scheme: dark;
-  --bg: #0a1931;
-  --panel: #102342;
-  --panel2: #142b4d;
-  --blue: #0b7c3c;
-  --text: #f5f7fb;
-  --muted: #a9b8ce;
-  --line: #29405f;
+  --bg: #080d09;
+  --panel: #101a13;
+  --panel2: #16251a;
+  --blue: #159447;
+  --text: #f2f7f3;
+  --muted: #a5b5a8;
+  --line: #293b2e;
 }
+html, body { background: var(--bg); color: var(--text); }
+.app-header { background: var(--bg); border-color: var(--line); }
+.brand-mark { background: var(--blue); color: #fff; }
 .hero-symbol {
   background: color-mix(in srgb, var(--blue) 10%, transparent);
   border: 1px solid color-mix(in srgb, var(--blue) 35%, transparent);
@@ -39,14 +42,35 @@
 .eyebrow, .toolbar-title { color: var(--blue); }
 .capture-button, .primary-button, .download-button {
   background: var(--blue);
-  box-shadow: 0 10px 26px color-mix(in srgb, var(--blue) 18%, transparent);
+  border-color: var(--blue);
+  color: #fff;
+  box-shadow: none;
+}
+.capture-button small { color: #e5f3e9; }
+.capture-button:hover, .primary-button:hover, .download-button:hover { filter: brightness(1.08); }
+.puter-connect-button { border-color: var(--blue); }
+.puter-connect-button:hover { background: var(--blue); color: #fff; }
+.puter-connect-button.is-connected {
+  background: color-mix(in srgb, var(--blue) 12%, var(--panel));
+  border-color: var(--blue); color: var(--blue);
 }
 .scan-line { background: var(--blue); box-shadow: 0 0 18px 4px color-mix(in srgb, var(--blue) 65%, transparent); }
 .spinner { border-top-color: var(--blue); }
 .progress-track span { background: var(--blue); }
+.processing-card, .error-card, .source-details { background: var(--panel); border-color: var(--line); }
+.scan-preview { background: var(--panel2); }
+.secondary-button, .print-button { background: var(--panel); color: var(--text); border-color: var(--line); }
+.document-actions { background: var(--panel); border-color: var(--line); }
+.download-dock>span { background: var(--panel); }
+footer { background: var(--bg); border-color: var(--line); }
+.toast { background: var(--panel2); color: var(--text); border: 1px solid var(--line); }
+.document-page { background: #fff; color: #171717; }
 .document-page [contenteditable=true]:focus {
-  background: color-mix(in srgb, var(--blue) 7%, white);
-  outline-color: color-mix(in srgb, var(--blue) 65%, transparent);
+  background: #edf6ef;
+  outline-color: #16874c;
+}
+@media print {
+  html, body { background: #fff !important; color: #171717 !important; }
 }
 
 /* Afficher une vraie flèche unique au-dessus de tout le groupe de lettres. */
