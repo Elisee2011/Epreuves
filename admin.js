@@ -172,7 +172,7 @@
     if(event.origin!==window.location.origin||event.source!==scannerFrame.contentWindow||event.data?.type!=="EPREUVESCAN_PDF")return;
     const blob=event.data.blob;
     if(!(blob instanceof Blob)||blob.type!=="application/pdf")return;
-    if(blob.size>15*1024*1024){toast("Le PDF scanné dépasse 15 Mo.");return}
+    if(blob.size>15*1024*1024){alert("Le PDF scanné dépasse 15 Mo.");return}
     const file=new File([blob],event.data.name||"epreuvescan-document.pdf",{type:"application/pdf"});
     scannerModal.hidden=true;document.body.style.overflow="";
     // Le dépôt public est le même parcours que pour les autres contributeurs :
