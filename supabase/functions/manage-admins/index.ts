@@ -15,6 +15,7 @@ Deno.serve(async (req) => {
     if(roleError) throw roleError;
     if(!role) return json({error:"Accès réservé aux administrateurs."},403);
     const body=await req.json().catch(()=>({}));
+    if(body.action==="check") return json({role:role.role});
     if(body.action==="delete_exam") {
       const examId=String(body.exam_id||"");
       if(!examId) return json({error:"Épreuve introuvable."},400);
