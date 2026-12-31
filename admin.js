@@ -16,29 +16,16 @@
   window.addEventListener("hashchange",route);route();
 
   async function loadDashboard(){
-    const {data:sessionData,error:sessionError}=await client.auth.getSession();
-    const session=sessionData?.session;
-    if(sessionError||!session){
-      $("admin-auth").hidden=false;
-      $("admin-dashboard").hidden=true;
-      $("admin-logout").hidden=true;
-      return;
-    }
-    const {data:access,error:accessError}=await client.functions.invoke("manage-admins",{body:{action:"check"}});
-    if(accessError||!access?.role){
-      $("admin-auth").hidden=false;
-      $("admin-dashboard").hidden=true;
-      $("admin-logout").hidden=true;
-      setFeedback("admin-auth-feedback","Ce compte ne dispose pas des droits d'administration.");
-      return;
-    }
+    // Mode temporaire sans compte : l'administration sert ici de raccourci
+    // vers le scanner et le formulaire public de contribution.
     $("admin-auth").hidden=true;
     $("admin-dashboard").hidden=false;
-    $("admin-logout").hidden=false;
-    $("admins-section").hidden=access.role!=="super_admin";
-    $("admin-identity").textContent=session.user.email||"Administrateur connecté";
-    await loadExams();
-    await loadPublished();
+    $("admin-logout").hidden=true;
+    $("admin-identity").textContent="Accès temporaire sans connexion";
+    $("admins-section").hidden=true;
+    document.querySelectorAll("#admin-dashboard > .admin-stats, #admin-dashboard > .admin-section").forEach(el=>el.hidden=true);
+    const heading=$("admin-dashboard").querySelector(".admin-heading");
+    if(heading) heading.hidden=false;
   }
 
   async function loadPublished(){
@@ -185,13 +172,22 @@
     if(event.origin!==window.location.origin||event.source!==scannerFrame.contentWindow||event.data?.type!=="EPREUVESCAN_PDF")return;
     const blob=event.data.blob;
     if(!(blob instanceof Blob)||blob.type!=="application/pdf")return;
-    if(blob.size>15*1024*1024){setFeedback("admin-add-exam-feedback","Le PDF scanné dépasse la limite de 15 Mo.");return}
+    if(blob.size>15*1024*1024){toast("Le PDF scanné dépasse 15 Mo.");return}
     const file=new File([blob],event.data.name||"epreuvescan-document.pdf",{type:"application/pdf"});
-    const transfer=new DataTransfer();transfer.items.add(file);$("new-exam-pdf").files=transfer.files;
-    setFeedback("admin-add-exam-feedback","PDF scanné ajouté au formulaire. Complète les informations puis clique sur « Importer et publier ».",true);
     scannerModal.hidden=true;document.body.style.overflow="";
-    $("admin-add-exam-form").scrollIntoView({behavior:"smooth",block:"center"});
+    // Le dépôt public est le même parcours que pour les autres contributeurs :
+    // pas de compte Épreuves, seulement le contrôle anti-robot.
+    location.hash="#contribuer";
+    setTimeout(()=>{
+      const input=$("public-pdf");
+      if(!input){alert("Ouvre la section « Partager une épreuve » pour joindre le PDF.");return}
+      const transfer=new DataTransfer();transfer.items.add(file);input.files=transfer.files;
+      $("public-submit-form").scrollIntoView({behavior:"smooth",block:"center"});
+      const feedback=$("public-submit-feedback");
+      if(feedback)feedback.textContent="PDF scanné ajouté. Complète les informations et valide le contrôle anti-robot avant l'envoi.";
+    },180);
   });
+
   window.refreshAdminExamLists=async()=>{await loadExams();await loadPublished()};
   loadDashboard();
 })();
