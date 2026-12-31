@@ -16,11 +16,27 @@
   window.addEventListener("hashchange",route);route();
 
   async function loadDashboard(){
+    const {data:sessionData,error:sessionError}=await client.auth.getSession();
+    const session=sessionData?.session;
+    if(sessionError||!session){
+      $("admin-auth").hidden=false;
+      $("admin-dashboard").hidden=true;
+      $("admin-logout").hidden=true;
+      return;
+    }
+    const {data:access,error:accessError}=await client.functions.invoke("manage-admins",{body:{action:"check"}});
+    if(accessError||!access?.role){
+      $("admin-auth").hidden=false;
+      $("admin-dashboard").hidden=true;
+      $("admin-logout").hidden=true;
+      setFeedback("admin-auth-feedback","Ce compte ne dispose pas des droits d'administration.");
+      return;
+    }
     $("admin-auth").hidden=true;
     $("admin-dashboard").hidden=false;
-    $("admin-logout").hidden=true;
-    $("admins-section").hidden=true;
-    $("admin-identity").textContent="Mode public temporaire — accès sans connexion";
+    $("admin-logout").hidden=false;
+    $("admins-section").hidden=access.role!=="super_admin";
+    $("admin-identity").textContent=session.user.email||"Administrateur connecté";
     await loadExams();
     await loadPublished();
   }
@@ -153,7 +169,7 @@
       submit.disabled=false;submit.textContent="Importer et publier";
     }
   });
-  $("admin-logout").addEventListener("click",async()=>{await client.auth.signOut();await loadDashboard()});
+  $("admin-logout").addEventListener("click",async()=>{await client.auth.signOut();$("admin-auth").hidden=false;$("admin-dashboard").hidden=true;$("admin-logout").hidden=true;});
   $("add-admin-form").addEventListener("submit",async event=>{
     event.preventDefault();const email=$("new-admin-email").value.trim();
     const {data,error}=await client.functions.invoke("manage-admins",{body:{action:"add",email}});
