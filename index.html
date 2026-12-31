@@ -42,7 +42,7 @@
   <script>window.onTurnstileLoad=()=>window.dispatchEvent(new Event("turnstile-ready"));</script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
   <script defer src="app.js?v=20261114-2"></script>
-  <script defer src="admin.js?v=20261231-1"></script>
+  <script defer src="admin.js?v=20261231-open-1"></script>
   <script defer src="duplicate-check.js?v=20261117-3"></script>
   <script defer src="contribute.js?v=20261231-1"></script>
 </head>
@@ -158,7 +158,7 @@
         </form>
       </div>
       <div class="admin-dashboard" id="admin-dashboard" hidden>
-        <div class="admin-heading"><div><div class="section-kicker">TABLEAU DE BORD</div><h1>Gestion des épreuves</h1><p id="admin-identity"></p></div><div class="admin-heading-actions"><button class="button button-primary" id="admin-open-scanner" type="button">▣ Scanner</button><button class="button button-outline" id="admin-logout">Déconnexion</button></div></div>
+        <div class="admin-heading"><div><div class="section-kicker">TABLEAU DE BORD</div><h1>Gestion des épreuves</h1><p id="admin-identity"></p></div><div class="admin-heading-actions"><button class="button button-primary" id="admin-open-scanner" type="button">▣ Scanner</button><a class="button button-outline" href="#contribuer">Partager une épreuve</a><button class="button button-outline" id="admin-logout" hidden>Déconnexion</button></div></div>
         <div class="admin-stats"><div><strong id="pending-count">0</strong><span>En attente</span></div><div><strong id="published-count">0</strong><span>Publiées</span></div></div>
         <div class="admin-section"><h2>Épreuves à valider</h2><div id="pending-list" class="admin-list"></div><p class="admin-feedback" id="pending-feedback"></p></div>
         <div class="admin-section"><h2>Ajouter une épreuve</h2><form id="admin-add-exam-form" class="admin-exam-form">
