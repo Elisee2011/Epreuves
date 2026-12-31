@@ -37,12 +37,12 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="any" href="/assets/logo-epreuves-final.png?v=4">
   <link rel="apple-touch-icon" href="/assets/logo-epreuves-final.png?v=4">
-  <link rel="stylesheet" href="styles.css?v=20261117-1">
+  <link rel="stylesheet" href="styles.css?v=20261231-1">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script>window.onTurnstileLoad=()=>window.dispatchEvent(new Event("turnstile-ready"));</script>\n  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
   <script defer src="app.js?v=20261114-2"></script>
-  <script defer src="admin.js?v=20261117-3"></script>
-  <script defer src="duplicate-check.js?v=20261117-3"></script>
+  <script defer src="admin.js?v=20261231-1"></script>
+  <script defer src="duplicate-check.js?v=20261117-3"></script>\n  <script defer src="contribute.js?v=20261231-1"></script>
 </head>
 <body>
   <div class="site-loader" id="site-loader" role="status" aria-label="Chargement du site">
@@ -120,7 +120,26 @@
     </section>
   </main>
 
-  <section class="admin-screen" id="admin-screen" hidden>
+  <section class="section contribution-section" id="contribuer">
+  <div class="section-heading">
+    <div><div class="section-kicker">CONTRIBUTION</div><h2>Partager une épreuve</h2><p>Tu possèdes une ancienne épreuve ? Ajoute-la à la bibliothèque pour aider les autres élèves.</p></div>
+  </div>
+  <form id="public-submit-form" class="admin-exam-form contribution-form">
+    <label class="form-field"><span>Établissement</span><select id="public-campus" required><option value="">Choisir un établissement</option><option>Lomé</option><option>Atakpamé</option><option>Kara</option><option>Sokodé</option><option>Dapaong</option><option>Tsévié</option><option>Kpalimé</option></select></label>
+    <label class="form-field"><span>Classe</span><select id="public-class" required><option value="">Choisir une classe</option><option>Seconde</option><option>Première</option><option>Terminale</option></select></label>
+    <label class="form-field"><span>Matière</span><input id="public-subject" maxlength="80" required placeholder="Ex. Mathématiques"></label>
+    <label class="form-field"><span>Type d'épreuve</span><select id="public-type" required><option>Devoir</option><option>Composition</option></select></label>
+    <label class="form-field"><span>Trimestre</span><select id="public-term" required><option value="1">1er trimestre</option><option value="2">2e trimestre</option><option value="3">3e trimestre</option></select></label>
+    <label class="form-field"><span>Numéro</span><select id="public-number" required><option value="1">1er devoir</option><option value="2">2e devoir</option><option value="other">Autre évaluation</option></select></label>
+    <label class="form-field"><span>Année scolaire</span><input id="public-year" required maxlength="9" placeholder="2026-2027" pattern="\d{4}-\d{4}"></label>
+    <label class="form-field admin-file-field"><span>Document PDF (15 Mo maximum)</span><input id="public-pdf" type="file" accept="application/pdf,.pdf" required></label>
+    <label class="form-field admin-notes-field"><span>Informations complémentaires (facultatif)</span><textarea id="public-notes" maxlength="500" rows="2" placeholder="Précisions utiles pour les élèves"></textarea></label>
+    <div class="form-field contribution-verification"><span>Vérification anti-robot</span><div id="public-turnstile"></div></div>
+    <button class="button button-primary" id="public-submit-button" type="submit" disabled>Envoyer l'épreuve</button>
+    <p class="admin-feedback admin-form-feedback" id="public-submit-feedback" role="status"></p>
+  </form>
+</section>
+<section class="admin-screen" id="admin-screen" hidden>
     <div class="admin-shell">
       <a class="admin-back" href="/">← Retour à la bibliothèque</a>
       <div class="admin-auth" id="admin-auth">
