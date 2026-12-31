@@ -1,4 +1,4 @@
-const CACHE_NAME = "epreuves-shell-v7";
+const CACHE_NAME = "epreuves-shell-v8";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -6,6 +6,7 @@ const APP_SHELL = [
   "/app.js",
   "/admin.js",
   "/duplicate-check.js",
+  "/contribute.js",
   "/scanner.html",
   "/scanner.css",
   "/scanner.js",
