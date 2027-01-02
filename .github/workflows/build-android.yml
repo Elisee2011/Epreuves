@@ -75,14 +75,14 @@ jobs:
           bubblewrap build --skipSigning
           ./gradlew --no-daemon assembleDebug
           mkdir -p output
-          find app/build/outputs/apk/debug -name '*.apk' -exec cp {} output/EPREUVES-debug.apk \;
-          test -s output/EPREUVES-debug.apk
+          find app/build/outputs/apk/debug -name '*.apk' -exec cp {} output/EPREUVES.apk \;
+          test -s output/EPREUVES.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: EPREUVES-Android-APK
-          path: output/EPREUVES-debug.apk
+          path: output/EPREUVES.apk
           if-no-files-found: error
           retention-days: 14
 
@@ -92,7 +92,6 @@ jobs:
           tag_name: android-latest
           name: Application Android Épreuves
           body: Version Android générée automatiquement depuis la version actuelle du site.
-          files: output/EPREUVES-debug.apk
-          name: EPREUVES.apk
+          files: output/EPREUVES.apk
           overwrite_files: true
           make_latest: true
