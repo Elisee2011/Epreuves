@@ -85,3 +85,14 @@ jobs:
           path: output/EPREUVES-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish APK download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: Application Android Épreuves
+          body: Version Android générée automatiquement depuis la version actuelle du site.
+          files: output/EPREUVES-debug.apk
+          name: EPREUVES.apk
+          overwrite_files: true
+          make_latest: true
