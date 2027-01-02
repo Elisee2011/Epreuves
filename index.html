@@ -46,6 +46,16 @@
   <script defer src="admin.js?v=20261231-open-1"></script>
   <script defer src="duplicate-check.js?v=20261117-3"></script>
   <script defer src="contribute.js?v=20261231-1"></script>
+
+  <style>
+    .settings-trigger{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;padding:0;margin:0 18px 0 auto;border:1px solid #dce6de;border-radius:50%;background:#f7faf7;color:#07572f;cursor:pointer;box-shadow:0 1px 2px rgba(14,45,25,.06);transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+    .settings-trigger svg{display:block;width:22px;height:22px;flex:none}
+    .settings-trigger:hover{background:#edf5ef;border-color:#a9c5af;box-shadow:0 3px 9px rgba(7,87,47,.12);transform:translateY(-1px)}
+    .settings-trigger:active{transform:scale(.96)}
+    .settings-trigger:focus-visible{outline:3px solid rgba(7,87,47,.22);outline-offset:3px}
+    @media(max-width:680px){.settings-trigger{width:40px;height:40px;flex-basis:40px;margin-right:0}}
+    @media(prefers-reduced-motion:reduce){.settings-trigger{transition:none}}
+  </style>
 </head>
 <body>
   <div class="site-loader" id="site-loader" role="status" aria-label="Chargement du site">
@@ -62,7 +72,7 @@
       <span class="brand-copy"><strong>ÉPREUVES</strong><small>LYCÉES SCIENTIFIQUES DU TOGO</small></span>
     </a>
     <button class="settings-trigger" id="settings-trigger" type="button" aria-label="Ouvrir les réglages" aria-haspopup="dialog" aria-expanded="false" title="Réglages">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z" transform="translate(-1 -1) scale(1.08)"/></svg>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>
     </button>
     <nav class="nav-links" aria-label="Navigation principale">
       <a href="#etablissements">Établissements</a>
