@@ -61,9 +61,9 @@
       <span class="brand-mark"><img src="/assets/logo-epreuves-final.png?v=4" alt=""></span>
       <span class="brand-copy"><strong>ÉPREUVES</strong><small>LYCÉES SCIENTIFIQUES DU TOGO</small></span>
     </a>
-    <a class="app-download-link" href="https://github.com/Elisee2011/Epreuves/releases/download/android-latest/EPREUVES.apk" aria-label="Télécharger l’application Android" title="Télécharger l’application Android">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 18v3h14v-3"/></svg><span>Télécharger l’application</span>
-    </a>
+    <button class="settings-trigger" id="settings-trigger" type="button" aria-label="Ouvrir les réglages" aria-haspopup="dialog" aria-expanded="false" title="Réglages">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z" transform="translate(-1 -1) scale(1.08)"/></svg>
+    </button>
     <nav class="nav-links" aria-label="Navigation principale">
       <a href="#etablissements">Établissements</a>
       <a href="#explorer">Explorer</a>
@@ -186,7 +186,62 @@
   </section>
   <footer><a class="brand footer-brand" href="#"><span class="brand-mark"><img src="/assets/logo-epreuves-final.png?v=4" alt=""></span><span class="brand-copy"><strong>ÉPREUVES</strong><small>LYCÉES SCIENTIFIQUES DU TOGO</small></span></a><span>Une initiative de partage des ressources scolaires.</span><span>© <span id="year-now"></span> · Épreuves</span><a class="admin-footer-link" href="#admin">Administration</a></footer>
 
+
+  <div class="settings-backdrop" id="settings-backdrop" hidden>
+    <section class="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="settings-heading"><div><span class="settings-eyebrow">ÉPREUVES</span><h2 id="settings-title">Réglages</h2></div><button class="settings-close" id="settings-close" type="button" aria-label="Fermer">×</button></div>
+      <a class="settings-action" href="https://github.com/Elisee2011/Epreuves/releases/download/android-latest/EPREUVES.apk" download>
+        <span class="settings-action-icon" aria-hidden="true">↓</span><span><strong>Télécharger</strong><small>Télécharger l’application Android</small></span><span class="settings-chevron">›</span>
+      </a>
+      <button class="settings-action settings-update" id="settings-update" type="button">
+        <span class="settings-action-icon" aria-hidden="true">↻</span><span><strong>Mise à jour</strong><small>Actualiser le site et récupérer la dernière version de l’application</small></span><span class="settings-chevron">›</span>
+      </button>
+      <p class="settings-status" id="settings-status" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+
   <div class="toast" id="toast" role="status"></div>
+
+  <script>
+  (() => {
+    const trigger = document.getElementById("settings-trigger");
+    const backdrop = document.getElementById("settings-backdrop");
+    const close = document.getElementById("settings-close");
+    const update = document.getElementById("settings-update");
+    const status = document.getElementById("settings-status");
+    const apkUrl = "https://github.com/Elisee2011/Epreuves/releases/download/android-latest/EPREUVES.apk";
+    const open = () => { backdrop.hidden = false; trigger.setAttribute("aria-expanded", "true"); close.focus(); };
+    const hide = () => { backdrop.hidden = true; trigger.setAttribute("aria-expanded", "false"); trigger.focus(); };
+    trigger.addEventListener("click", open);
+    close.addEventListener("click", hide);
+    backdrop.addEventListener("click", event => { if (event.target === backdrop) hide(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape" && !backdrop.hidden) hide(); });
+    update.addEventListener("click", async () => {
+      update.disabled = true;
+      status.textContent = "Actualisation du site…";
+      try {
+        if ("serviceWorker" in navigator) {
+          const registration = await navigator.serviceWorker.getRegistration();
+          if (registration) await registration.update();
+        }
+        const a = document.createElement("a");
+        a.href = apkUrl;
+        a.download = "EPREUVES.apk";
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        status.textContent = "Site actualisé. La dernière application est en téléchargement : installe l’APK pour mettre aussi l’icône à jour.";
+        setTimeout(() => location.reload(), 900);
+      } catch (error) {
+        status.textContent = "Impossible de vérifier la mise à jour. Réessaie avec une connexion Internet.";
+      } finally {
+        setTimeout(() => { update.disabled = false; }, 1800);
+      }
+    });
+  })();
+  </script>
+
   <script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {})); }</script>
 </body>
 </html>
