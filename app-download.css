@@ -1,0 +1,15 @@
+/* Bouton discret de téléchargement de l'application Android dans l'en-tête */
+.app-download-link{
+  display:inline-flex;align-items:center;gap:7px;margin-left:auto;margin-right:24px;
+  padding:8px 11px;border:1px solid #d9e4dc;border-radius:4px;
+  color:#315c3d;background:#fff;font-size:13px;font-weight:600;white-space:nowrap;
+  transition:background .15s ease,border-color .15s ease;
+}
+.app-download-link:hover{background:#f3f7f3;border-color:#a9c3af}
+.app-download-link svg{width:15px;height:15px;flex:none}
+@media(max-width:680px){
+  .topbar{gap:10px}
+  .app-download-link{margin:0 0 0 auto;padding:7px 9px;font-size:12px;gap:5px}
+  .app-download-link span{display:none}
+  .app-download-link svg{width:18px;height:18px}
+}
